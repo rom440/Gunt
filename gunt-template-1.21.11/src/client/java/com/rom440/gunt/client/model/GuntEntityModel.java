@@ -65,14 +65,14 @@ public class GuntEntityModel extends EntityModel<GuntEntityRenderState> {
         root.addOrReplaceChild(
                 "left_leg",
                 CubeListBuilder.create().texOffs(64, 64)
-                        .addBox(-4.0F, 0.0F, -4.0F, 8.0F, 56.0F, 8.0F),
+                        .addBox(-4.0F, 0.0F, -4.0F, 8.0F, 32.0F, 8.0F),
                 PartPose.offset(-4.0F, 40.0F, 0.0F)
         );
 
         root.addOrReplaceChild(
                 "right_leg",
                 CubeListBuilder.create().texOffs(96, 64)
-                        .addBox(-4.0F, 0.0F, -4.0F, 8.0F, 56.0F, 8.0F),
+                        .addBox(-4.0F, 0.0F, -4.0F, 8.0F, 32.0F, 8.0F),
                 PartPose.offset(4.0F, 40.0F, 0.0F)
         );
 
