@@ -36,6 +36,18 @@ Existing files updated:
 
 Important: `/summon` is Minecraft's built-in command, not a custom command written by this mod. The command becomes available for this ID when the entity type is registered. The user plans to remove or disable this test access later; keep it until the user asks. Do not attempt to remove Minecraft's global `/summon` command.
 
+## Visual target supplied by the user
+
+The user shared a visual reference for the intended final Gunt appearance. Use that image as the design target when improving the model:
+- Very tall, extremely lanky humanoid silhouette.
+- Oversized, slightly tilted rough/skull-like head.
+- Dark eye sockets with small glowing white eyes.
+- Wide dark mouth with visible teeth.
+- Narrow, gaunt torso; very long arms and legs.
+- Worn gray-brown surface with dark red distressed markings.
+
+The current hand-built model is only a temporary placeholder. The user explicitly wants to KEEP the current `/summon gunt:gunt` test entity and command for now. The user plans to improve the model's appearance with Claude later. Do not remove or disable the summon test unless the user asks.
+
 ## Validation still required
 
 - GitHub Actions build PASSED for commit `adb079df099caa19ebcd1c9dfa6cf8a79c9a9ff9` (run #18, 2026-12-26). Artifact name: `Gunt-Mod`.
