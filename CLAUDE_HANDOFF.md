@@ -1,6 +1,6 @@
 # Gunt — Claude handoff
 
-Last updated: 2026-12-26
+Last updated: 2026-12-26 (after successful CI build)
 
 Repository: https://github.com/rom440/Gunt  
 Default branch: `main`  
@@ -38,8 +38,8 @@ Important: `/summon` is Minecraft's built-in command, not a custom command writt
 
 ## Validation still required
 
-- Do not say the build passed until GitHub Actions has run successfully on the newest commit.
-- Test the actual game on Minecraft 1.21.11 and Fabric Loader 0.19.5. A successful build does not prove runtime compatibility.
+- GitHub Actions build PASSED for commit `adb079df099caa19ebcd1c9dfa6cf8a79c9a9ff9` (run #18, 2026-12-26). Artifact name: `Gunt-Mod`.
+- Still test the actual game on Minecraft 1.21.11 and Fabric Loader 0.19.5. The successful CI build proves compilation and artifact upload, not runtime compatibility.
 - Test whether the texture UVs look correct with the temporary model. The current model is a hand-built placeholder and does not reuse the full Blockbench geometry/UV mapping.
 - Confirm the monster is visible in-world and that `/summon gunt:gunt` creates it.
 - The existing Blockbench model `assets/gunt/geckolib/models/entity/Gunt.geo.bbmodel`, animation JSON, and `normal_glowmask.png` are still assets only. They are not yet wired into GeckoLib or the placeholder renderer.
