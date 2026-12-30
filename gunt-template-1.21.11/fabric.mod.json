@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "gunt",
+	"version": "${version}",
+	"name": "Gunt",
+	"description": "A tall, silent horror monster that watches, stalks and hunts.",
+	"authors": [
+		"rom440"
+	],
+	"contact": {
+		"homepage": "https://github.com/rom440/Gunt"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/gunt/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.rom440.gunt.Gunt"
+		],
+		"client": [
+			"com.rom440.gunt.client.GuntClient"
+		]
+	},
+	"mixins": [
+		"gunt.mixins.json",
+		{
+			"config": "gunt.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*",
+		"geckolib": ">=5.4.0"
+	}
+}
