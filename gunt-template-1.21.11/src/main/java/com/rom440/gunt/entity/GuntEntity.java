@@ -9,12 +9,19 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
-/**
- * Temporary test implementation of Gunt.
- * The final stalking, peeking, and attack AI will be implemented later.
- */
-public class GuntEntity extends PathfinderMob {
+public class GuntEntity extends PathfinderMob implements GeoEntity {
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.gunt.idle");
+    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.gunt.walk");
+
+    private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+
     public GuntEntity(EntityType<? extends GuntEntity> entityType, Level level) {
         super(entityType, level);
     }
@@ -28,9 +35,19 @@ public class GuntEntity extends PathfinderMob {
 
     @Override
     protected void registerGoals() {
-        // Temporary test behavior: wander slowly and look at nearby players.
         this.goalSelector.addGoal(1, new RandomStrollGoal(this, 0.45));
         this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 24.0F));
         this.goalSelector.addGoal(3, new RandomLookAroundGoal(this));
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<GuntEntity>("movement", 5,
+                test -> test.isMoving() ? test.setAndContinue(WALK) : test.setAndContinue(IDLE)));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.geoCache;
     }
 }
