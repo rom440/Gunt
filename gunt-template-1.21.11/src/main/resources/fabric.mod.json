@@ -3,13 +3,12 @@
 	"id": "gunt",
 	"version": "${version}",
 	"name": "Gunt",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "A tall, silent horror monster that watches, stalks and hunts.",
 	"authors": [
-		"Me!"
+		"rom440"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/rom440/Gunt"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/gunt/icon.png",
@@ -30,9 +29,10 @@
 		}
 	],
 	"depends": {
-		"fabricloader": ">=0.19.5",
+		"fabricloader": ">=0.18.0",
 		"minecraft": "~1.21.11",
 		"java": ">=21",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"geckolib": ">=5.4.0"
 	}
 }
