@@ -13,6 +13,6 @@ import software.bernie.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 public class GuntRenderer<R extends LivingEntityRenderState & GeoRenderState> extends GeoEntityRenderer<GuntEntity, R> {
     public GuntRenderer(EntityRendererProvider.Context context) {
         super(context, new DefaultedEntityGeoModel<>(Gunt.id("gunt_geo")));
-        addRenderLayer(new AutoGlowingGeoLayer<>(this));
+        withRenderLayer(new AutoGlowingGeoLayer<>(this));
     }
 }
