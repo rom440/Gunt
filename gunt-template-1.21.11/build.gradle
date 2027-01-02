@@ -48,6 +48,28 @@ processResources {
 	filesMatching("fabric.mod.json") {
 		expand "version": version
 	}
+
+	// Gunt model files uploaded to the project root are packed into the correct GeckoLib folders
+	from(projectDir) {
+		include 'gunt.geo.json'
+		into 'assets/gunt/geckolib/models/entity'
+		rename 'gunt.geo.json', 'gunt_geo.geo.json'
+	}
+	from(projectDir) {
+		include 'gunt.animation.json'
+		into 'assets/gunt/geckolib/animations/entity'
+		rename 'gunt.animation.json', 'gunt_geo.animation.json'
+	}
+	from(projectDir) {
+		include 'gunt.png'
+		into 'assets/gunt/textures/entity'
+		rename 'gunt.png', 'gunt_geo.png'
+	}
+	from(projectDir) {
+		include 'gunt_glowmask.png'
+		into 'assets/gunt/textures/entity'
+		rename 'gunt_glowmask.png', 'gunt_geo_glowmask.png'
+	}
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -76,11 +98,6 @@ publishing {
 		}
 	}
 
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
 	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
 	}
 }
