@@ -49,6 +49,10 @@ processResources {
 		expand "version": version
 	}
 
+	// Old misplaced files from early uploads: never pack them into the mod
+	exclude 'assets/gunt/geckolib/models/entity/animations/**'
+	exclude '**/*.bbmodel'
+
 	// Gunt model files uploaded to the project root are packed into the correct GeckoLib folders
 	from(projectDir) {
 		include 'gunt.geo.json'
@@ -83,7 +87,7 @@ java {
 
 jar {
 	def projectName = project.name
-	inputs.property "projectName", projectName
+	inputs.property "version", version
 
 	from("LICENSE") {
 		rename { "${it}_$projectName"}
